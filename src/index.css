@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Ink / neutrals — warm, workshop paper tones rather than clinical grey */
+  --color-ink-950: #16140F;
+  --color-ink-900: #1E1B15;
+  --color-ink-800: #2B271F;
+  --color-ink-700: #423C31;
+  --color-ink-600: #5C5346;
+  --color-ink-500: #7A6F5F;
+  --color-ink-400: #9C917F;
+  --color-ink-300: #C2B8A6;
+  --color-ink-200: #E1D9C9;
+  --color-ink-100: #EFE9DC;
+  --color-ink-50:  #F7F3EA;
+  --color-paper:   #FBFAF7;
+
+  /* Primary accent — Akaar filament orange, tuned to the logo's nozzle-extrusion
+     gradient. This is the CUSTOMER-side accent by default (see [data-role]
+     below) — every "brand" colour utility used anywhere in the app resolves
+     through these custom properties, so overriding them per role repaints the
+     whole UI without touching component code. */
+  --color-brand-50:  #FFF4EB;
+  --color-brand-100: #FFE4CC;
+  --color-brand-200: #FFC999;
+  --color-brand-300: #FFAD66;
+  --color-brand-400: #FA953D;
+  --color-brand-500: #E57B1F;
+  --color-brand-600: #C26514;
+  --color-brand-700: #9D5210;
+  --color-brand-800: #7A4110;
+  --color-brand-900: #5D330E;
+
+  /* Seller accent — the deep purple from the other end of the logo's gradient.
+     Named directly for the rare spot that wants "seller purple" regardless of
+     scope; everywhere else, screens just use brand-* and inherit the role
+     override below. */
+  --color-seller-50:  #F2EEF7;
+  --color-seller-100: #E5DAF1;
+  --color-seller-200: #CAB3E6;
+  --color-seller-300: #AA81DA;
+  --color-seller-400: #884ACF;
+  --color-seller-500: #672BAB;
+  --color-seller-600: #53238B;
+  --color-seller-700: #451E71;
+  --color-seller-800: #361957;
+  --color-seller-900: #27143D;
+
+  /* Trust accent — used ONLY for verification/reputation signals */
+  --color-trust-50:  #EAF6EF;
+  --color-trust-100: #CFEBDA;
+  --color-trust-300: #7FC9A0;
+  --color-trust-500: #1F8A54;
+  --color-trust-600: #176B41;
+  --color-trust-700: #125535;
+
+  /* Status */
+  --color-amber-500: #D69A1F;
+  --color-blue-500: #3B6FE0;
+
+  --shadow-card: 0 1px 2px rgba(22,20,15,0.04), 0 8px 24px -12px rgba(22,20,15,0.18);
+  --shadow-pop: 0 4px 8px rgba(22,20,15,0.06), 0 16px 40px -16px rgba(22,20,15,0.28);
+}
+
+/* Role theming: any subtree marked data-role="seller" repaints every brand-*
+   utility to the purple scale instead of the default orange — this is how the
+   customer and seller sides of the demo stay visually distinct at a glance
+   without either screen tree needing role-aware className logic. */
+[data-role="seller"] {
+  --color-brand-50: var(--color-seller-50);
+  --color-brand-100: var(--color-seller-100);
+  --color-brand-200: var(--color-seller-200);
+  --color-brand-300: var(--color-seller-300);
+  --color-brand-400: var(--color-seller-400);
+  --color-brand-500: var(--color-seller-500);
+  --color-brand-600: var(--color-seller-600);
+  --color-brand-700: var(--color-seller-700);
+  --color-brand-800: var(--color-seller-800);
+  --color-brand-900: var(--color-seller-900);
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-ink-200);
+    color: var(--color-ink-900);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
